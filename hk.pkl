@@ -18,4 +18,8 @@ steps {
     check = "bun run depscheck"
     profiles = List("slow")
   }
+  ["build"] {
+    check = "bun run build"
+    profiles = List("slow")
+  }
 }

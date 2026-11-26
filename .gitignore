@@ -23,7 +23,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Environment variables
 .env
-.env.keys
 .env*.local
 
 # Caches
