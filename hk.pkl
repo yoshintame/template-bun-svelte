@@ -1,18 +1,8 @@
 amends "package://github.com/yoshintame/hk-config/releases/download/v0.4.1/hk-config@0.4.1#/presets/ts.pkl"
 
-import "package://github.com/yoshintame/hk-config/releases/download/v0.4.1/hk-config@0.4.1#/builtins.pkl"
-
-local nodeModulesPath = new Mapping<String, String> {
-  ["PATH"] = "node_modules/.bin:\(read("env:PATH"))"
-}
-
 steps {
-  ["prettier"] = (builtins.prettier) {
-    glob = List("**/*.svelte")
-    env = nodeModulesPath
-  }
-  ["oxlint"] {
-    depends = List("oxfmt", "prettier")
+  ["oxfmt"] {
+    glob = (super.glob as List<String>) + List("**/*.svelte")
   }
   ["depscheck"] {
     check = "bun run depscheck"

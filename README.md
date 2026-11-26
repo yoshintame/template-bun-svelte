@@ -2,7 +2,7 @@
 
 Personal `bun create` template for static sites on SvelteKit 3 and Svelte 5, built and tested with Bun.
 
-The stack: `@sveltejs/adapter-static` with the whole site prerendered, tsconfig `$app/tsconfig` + `@tsconfig/strictest`, `svelte-check` for types, type-aware oxlint (`base` + `strict` presets, with `typeCheck`) and oxfmt via `@yoshintame/ox-config`, Prettier with `prettier-plugin-svelte` for `.svelte` files only, git hooks and checks via `hk-config`, CI via `yoshintame/workflows`, `bun test`, knip and ts-reset. No Tailwind and no UI library: global design tokens live in `src/app.css`, component styles in their scoped `<style>`. The seed is a hello world page with a runes counter from `src/lib` and one tested function.
+The stack: `@sveltejs/adapter-static` with the whole site prerendered, tsconfig `$app/tsconfig` + `@tsconfig/strictest`, `svelte-check` for types, type-aware oxlint (`base` + `strict` presets, with `typeCheck`) and oxfmt via `@yoshintame/ox-config`, with oxfmt's `svelte` option on for `.svelte` files, git hooks and checks via `hk-config`, CI via `yoshintame/workflows`, `bun test`, knip and ts-reset. No Tailwind and no UI library: global design tokens live in `src/app.css`, component styles in their scoped `<style>`. The seed is a hello world page with a runes counter from `src/lib` and one tested function.
 
 ## Usage
 
@@ -42,6 +42,6 @@ Theming: `src/app.css` defines every token once with `light-dark()` under `color
 
 ## Known limitations of `.svelte` files
 
-- oxfmt does not format `.svelte` files, so `hk.pkl` adds a `prettier` step for `**/*.svelte` with `prettier-plugin-svelte`. `prettier.config.ts` takes the style from `oxfmt()` in `@yoshintame/ox-config` (80 columns, single quotes, no semicolons) and drops the oxfmt-only options. Imports inside `<script>` are not sorted into groups, as oxfmt does in `.ts` files.
+- oxfmt formats `.svelte` files only with the `svelte` option, which `oxfmt.config.ts` turns on; it runs the `prettier-plugin-svelte` bundled in oxfmt on the `svelte` package of the project. The import groups from `@yoshintame/ox-config` apply inside `<script>` too. hk's builtin `oxfmt` step leaves `*.svelte` out of its glob, so `hk.pkl` adds it.
 - oxlint lints the `<script>` blocks of `.svelte` files with its syntactic rules only: the type-aware rules of the `strict` preset and `typeCheck` errors apply to `.ts` files alone, and the template markup is not linted. `svelte-check` remains the type check for components. There is no ESLint.
 - `unicorn/filename-case` applies to `.svelte` files too, so components are named in kebab-case (`counter.svelte`) and imported as `Counter`.
