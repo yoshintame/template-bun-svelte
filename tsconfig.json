@@ -1,0 +1,8 @@
+{
+  "extends": ["$app/tsconfig", "@tsconfig/strictest"],
+  "compilerOptions": {
+    "types": ["$app/types", "bun"],
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src", "tests", "*.ts"]
+}
